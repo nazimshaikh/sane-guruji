@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>साने गुरूजी – कला व् सांस्कृतिक बहुउद्देशीय संस्था</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf2;--card:#fff;--ink:#2a1a14;--mut:#6b564c;--pri:#7a1f2b;--pri2:#4a0f19;--acc:#f28c1b;--gold:#d4a017;--line:#efdfc8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1012;--card:#26181b;--ink:#f6e9dc;--mut:#c9b2a2;--pri:#e0a030;--pri2:#2a0d13;--line:#3d2a2d;color-scheme:dark}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:80px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.8 'Mukta',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo b{font-family:'Yatra One','Mukta',serif;font-weight:400}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:linear-gradient(90deg,var(--pri2),#7a1f2b);box-shadow:0 4px 18px #0005}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pri2);z-index:30}
+.bar{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:8px 18px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;line-height:1.2}
+.logo i{width:44px;height:44px;border-radius:50%;background:conic-gradient(var(--gold),var(--acc),var(--gold));display:grid;place-items:center;font:normal 22px 'Yatra One';color:var(--pri2);animation:spin 12s linear infinite}
+.logo b{font-size:22px;display:block}.logo small{font-size:11.5px;color:#f5d58a}
+nav{display:flex;gap:4px}
+nav a{color:#fbe9cf;text-decoration:none;padding:6px 12px;border-radius:20px;font-weight:600;font-size:15.5px;transition:.3s}
+nav a:hover,nav a.on{background:var(--acc);color:#2a1004}
+#mb{display:none;background:none;border:0;color:#fff;font-size:30px;cursor:pointer}
+main{min-height:70vh}
+html{scroll-behavior:smooth}.view{display:block}#about,#mission,#team{background:color-mix(in srgb,var(--acc) 8%,var(--bg))}.view:not(.on) :is(.l,.r,.u,.z,.grid>*){opacity:0}
+.wrap{max-width:1150px;margin:auto;padding:50px 18px}
+.hero{background:linear-gradient(135deg,var(--pri2),#8f2433 60%,#c4641a);color:#fff;text-align:center;padding:80px 18px 90px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border:3px dashed #f5d58a55;border-radius:50%;animation:spin 30s linear infinite}
+.hero::before{width:420px;height:420px;left:-120px;top:-120px}.hero::after{width:300px;height:300px;right:-80px;bottom:-100px;animation-direction:reverse}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:clamp(40px,9vw,84px);line-height:1.15;text-shadow:3px 3px 0 #0004}
+.hero p{font-size:clamp(18px,3.5vw,26px);color:#ffd88a;font-weight:800;margin:10px 0 24px}
+.hero em{display:block;max-width:680px;margin:0 auto 28px;font-style:normal;color:#ffeccf}
+.btn{display:inline-block;background:var(--acc);color:#2a1004;padding:12px 28px;border-radius:30px;font-weight:800;text-decoration:none;margin:5px;transition:.3s;box-shadow:0 6px 16px #0004}
+.btn:hover{transform:translateY(-4px) scale(1.04)}.btn.o{background:none;color:#fff;border:2px solid #f5d58a}
+.sec h2{font-size:clamp(30px,6vw,46px);color:var(--pri);margin-bottom:6px;position:relative;display:inline-block}
+.sec h2::after{content:"";display:block;height:5px;width:70%;margin-top:6px;border-radius:4px;background:linear-gradient(90deg,var(--acc),var(--gold));animation:grow 1.2s .4s both}
+.sec .lead{color:var(--mut);margin:14px 0 28px;max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:16px;padding:24px;box-shadow:0 8px 24px #7a1f2b14;transition:.35s}
+.card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 16px 34px #7a1f2b30}
+.card h3{color:var(--pri);font-size:22px;margin:8px 0}
+.ic{font-size:40px;display:inline-block}
+.card:hover .ic{animation:spin 1s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.box{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:20px;padding:34px;text-align:center}
+.box b{font:400 54px 'Yatra One';color:#ffd88a;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;background:var(--pri2);color:#fff;border-radius:20px;padding:26px;text-align:center;margin-top:36px}
+.stats b{font:400 36px 'Yatra One';color:#ffd88a;display:block}
+.pt li{margin:0 0 12px 22px}.pt li::marker{color:var(--acc)}
+.tm{text-align:center}.av{width:96px;height:96px;margin:0 auto 10px;border-radius:50%;background:conic-gradient(var(--acc),var(--gold),var(--pri),var(--acc));display:grid;place-items:center;font:34px 'Yatra One';color:#fff}
+.tm p{color:var(--acc);font-weight:800}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+input,textarea{width:100%;padding:12px 14px;margin:0 0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--acc)}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:800}
+.mp{border:0;width:100%;height:240px;border-radius:14px;background:repeating-linear-gradient(45deg,var(--line),var(--line) 12px,var(--card) 12px,var(--card) 24px);display:grid;place-items:center;color:var(--mut);margin-top:14px}
+footer{background:linear-gradient(135deg,var(--pri2),#3a0a13);color:#f1ddc4;text-align:center;padding:40px 18px 24px}
+footer h3{font-size:28px;color:#ffd88a}
+.fl{margin:14px 0}.fl a{color:#f1ddc4;margin:0 9px;text-decoration:none;font-weight:600}.fl a:hover{color:var(--acc)}
+.so{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.so a{width:46px;height:46px;border-radius:50%;background:#ffffff1c;display:grid;place-items:center;transition:.35s}
+.so a:hover{background:var(--acc);transform:rotate(360deg) scale(1.15)}
+.so svg{width:22px;height:22px;fill:#fff}
+footer small{opacity:.75}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes inL{from{opacity:0;transform:translateX(-90px)}}
+@keyframes inR{from{opacity:0;transform:translateX(90px)}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+@keyframes zoomR{from{opacity:0;transform:rotate(-180deg) scale(.2)}}
+@keyframes grow{from{width:0}}
+.on .l{animation:inL .9s both}.on .r{animation:inR .9s both}.on .u{animation:up .9s both}.on .z{animation:zoomR 1.2s both}
+.on .grid>*:nth-child(2){animation:up .9s .15s both}.on .grid>*:nth-child(3){animation:inR .9s .25s both}.on .grid>*:nth-child(4){animation:inL .9s .3s both}.on .grid>*:nth-child(5){animation:up .9s .4s both}.on .grid>*:nth-child(6){animation:inR .9s .5s both}.on .grid>*:nth-child(1){animation:inL .9s both}
+@media(max-width:820px){
+#mb{display:block}
+nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--pri2);padding:10px 18px 18px}
+nav.open{display:flex}
+.two,.ct{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home"><i>सा</i><span><b>साने गुरूजी</b><small>कला व् सांस्कृतिक बहुउद्देशीय संस्था</small></span></a>
+<button id="mb" aria-label="मेनू">☰</button>
+<nav id="nav"><a href="#home">मुख्यपृष्ठ</a><a href="#about">आमच्याबद्दल</a><a href="#vision">दृष्टिकोन</a><a href="#mission">ध्येय</a><a href="#activities">उपक्रम</a><a href="#team">आमची टीम</a><a href="#contact">संपर्क</a></nav>
+</div></header>
+<main>
+<section class="view" id="home">
+<div class="hero"><h1 class="l">साने गुरूजी</h1><p class="r">कला व् सांस्कृतिक बहुउद्देशीय संस्था</p><em class="u">“खरा तो एकचि धर्म, जगाला प्रेम अर्पावे” – या विचाराने समाजसेवा, कला, संस्कृती आणि जनजागृतीसाठी समर्पित वाटचाल.</em><a class="btn" href="#about">आमच्याबद्दल जाणा</a><a class="btn o" href="#contact">संपर्क साधा</a></div>
+<div class="wrap sec"><h2 class="l">आमचे कार्यक्षेत्र</h2><div class="grid" style="margin-top:26px">
+<div class="card"><span class="ic">🤝</span><h3>समाजसेवा</h3><p>गरजू, वंचित व दुर्बल घटकांपर्यंत मदतीचा हात.</p></div>
+<div class="card"><span class="ic">📢</span><h3>जनजागृती</h3><p>आरोग्य, शिक्षण व सामाजिक प्रश्नांवर प्रबोधन.</p></div>
+<div class="card"><span class="ic">🏛️</span><h3>शासकीय योजना</h3><p>योजनांची माहिती व लाभ मिळवून देण्यास सहाय्य.</p></div>
+<div class="card"><span class="ic">🎭</span><h3>कला व संस्कृती</h3><p>लोककला, नाट्य, संगीत व परंपरांचे संवर्धन.</p></div></div>
+<div class="stats"><div><b>१०००+</b>लाभार्थी</div><div><b>२५०+</b>उपक्रम</div><div><b>१००+</b>स्वयंसेवक</div><div><b>५०+</b>गावे</div></div></div>
+</section>
+
+<section class="view" id="about"><div class="wrap sec"><h2 class="l">आमच्याबद्दल</h2>
+<div class="two" style="margin-top:20px"><div class="r"><p>पूज्य साने गुरूजी यांच्या प्रेम, सेवा, समता आणि राष्ट्रभक्तीच्या विचारांपासून प्रेरणा घेऊन “साने गुरूजी कला व् सांस्कृतिक बहुउद्देशीय संस्था” स्थापन झाली आहे. समाजातील प्रत्येक घटकाला सन्मानाने जगता यावे, या भावनेतून संस्था कार्यरत आहे.</p><br><p>सामाजिक उपक्रम, जनजागृती कार्यक्रम, शासकीय योजनांचे मार्गदर्शन, शैक्षणिक सहाय्य तसेच कला व सांस्कृतिक कार्यक्रमांच्या माध्यमातून आम्ही समाजात सकारात्मक बदल घडवण्याचा प्रयत्न करतो. पारदर्शकता, प्रामाणिकपणा व लोकसहभाग हे आमच्या कार्याचे आधारस्तंभ आहेत.</p></div>
+<div class="box z"><b>“</b>“आपल्यासाठी नव्हे, तर इतरांसाठी जगणे यातच जीवनाचे सार्थक आहे.”<br><br>– साने गुरूजींच्या विचारांवर आधारित</div></div></div></section>
+
+<section class="view" id="vision"><div class="wrap sec"><h2 class="r">आमचा दृष्टिकोन</h2>
+<p class="lead l">सुसंस्कृत, सुशिक्षित, जागरूक आणि समतेवर आधारित असा आत्मनिर्भर समाज घडवणे, जिथे प्रत्येक व्यक्तीला संधी, सन्मान आणि सुरक्षितता मिळेल.</p>
+<div class="grid"><div class="card"><span class="ic">🌅</span><h3>समतामूलक समाज</h3><p>जात, धर्म, लिंग यांपलीकडे जाऊन सर्वांना समान संधी.</p></div>
+<div class="card"><span class="ic">📚</span><h3>ज्ञानसमृद्ध पिढी</h3><p>शिक्षण व कौशल्य विकासातून सक्षम युवक घडवणे.</p></div>
+<div class="card"><span class="ic">🎨</span><h3>सांस्कृतिक वारसा</h3><p>मराठी कला, साहित्य व लोकपरंपरांचे जतन व संवर्धन.</p></div></div></div></section>
+
+<section class="view" id="mission"><div class="wrap sec"><h2 class="l">आमचे ध्येय</h2>
+<ul class="pt r" style="margin-top:24px">
+<li>गरजू, वंचित, महिला व वृद्धांसाठी सेवा व आधार उपलब्ध करून देणे.</li>
+<li>शासकीय योजनांची माहिती ग्रामीण व शहरी भागातील नागरिकांपर्यंत पोहोचवणे.</li>
+<li>आरोग्य, स्वच्छता, पर्यावरण व व्यसनमुक्तीबाबत जनजागृती करणे.</li>
+<li>विद्यार्थ्यांसाठी शैक्षणिक मार्गदर्शन, शिबिरे व शिष्यवृत्ती उपक्रम राबवणे.</li>
+<li>कलाकारांना व्यासपीठ देऊन लोककला व सांस्कृतिक कार्यक्रमांना प्रोत्साहन देणे.</li>
+<li>स्वयंसेवकांच्या सहभागातून सेवाभाव व सामाजिक बांधिलकी जोपासणे.</li></ul></div></section>
+
+<section class="view" id="activities"><div class="wrap sec"><h2 class="r">आमचे उपक्रम</h2><p class="lead l">समाजाच्या सर्वांगीण विकासासाठी वर्षभर राबवले जाणारे उपक्रम.</p>
+<div class="grid">
+<div class="card"><span class="ic">🤝</span><h3>समाजसेवा</h3><p>अन्नदान, वस्त्रदान, रक्तदान शिबिरे व गरजूंना मदत.</p></div>
+<div class="card"><span class="ic">📢</span><h3>सार्वजनिक जनजागृती कार्यक्रम</h3><p>पथनाट्य, रॅली व चर्चासत्रांतून सामाजिक प्रबोधन.</p></div>
+<div class="card"><span class="ic">🏛️</span><h3>शासकीय योजना जनजागृती</h3><p>योजनांची माहिती, अर्ज मार्गदर्शन व कागदपत्र सहाय्य.</p></div>
+<div class="card"><span class="ic">💡</span><h3>सामान्य जनजागृती</h3><p>आरोग्य, कायदा, सायबर सुरक्षा व ग्राहक हक्क.</p></div>
+<div class="card"><span class="ic">🎭</span><h3>कला व सांस्कृतिक कार्यक्रम</h3><p>नाट्य, गायन, नृत्य, स्पर्धा व सांस्कृतिक महोत्सव.</p></div>
+<div class="card"><span class="ic">🌳</span><h3>पर्यावरण व शिक्षण</h3><p>वृक्षारोपण, स्वच्छता अभियान व शैक्षणिक शिबिरे.</p></div></div></div></section>
+
+<section class="view" id="team"><div class="wrap sec"><h2 class="l">आमची टीम</h2><p class="lead r">निष्ठावान पदाधिकारी व स्वयंसेवक हीच संस्थेची खरी ताकद आहे.</p>
+<div class="grid">
+<div class="card tm"><div class="av">अ</div><h3>श्री. नाव आडनाव</h3><p>अध्यक्ष</p></div>
+<div class="card tm"><div class="av">उ</div><h3>श्री. नाव आडनाव</h3><p>उपाध्यक्ष</p></div>
+<div class="card tm"><div class="av">स</div><h3>श्री. नाव आडनाव</h3><p>सचिव</p></div>
+<div class="card tm"><div class="av">को</div><h3>श्री. नाव आडनाव</h3><p>कोषाध्यक्ष</p></div></div></div></section>
+
+<section class="view" id="contact"><div class="wrap sec"><h2 class="r">संपर्क साधा</h2>
+<div class="ct" style="margin-top:24px"><div class="l card"><h3>📍 पत्ता</h3><p>साने गुरूजी कला व् सांस्कृतिक बहुउद्देशीय संस्था,<br>[पूर्ण पत्ता येथे लिहा], महाराष्ट्र – ४३१ ६०१</p><h3>📞 फोन</h3><p>+९१ ९८XXX XXXXX</p><h3>✉️ ई-मेल</h3><p>info@example.org</p><div class="mp">नकाशा येथे जोडा</div></div>
+<div class="r card"><h3>आम्हाला संदेश पाठवा</h3><input id="n" placeholder="आपले नाव"><input id="p" placeholder="मोबाईल / ई-मेल"><textarea id="m" rows="5" placeholder="आपला संदेश"></textarea><button class="btn" id="s">संदेश पाठवा</button><p id="ok" style="color:var(--acc);font-weight:800"></p></div></div></div></section>
+</main>
+<footer><h3>साने गुरूजी</h3><p>कला व् सांस्कृतिक बहुउद्देशीय संस्था</p>
+<div class="fl"><a href="#home">मुख्यपृष्ठ</a><a href="#about">आमच्याबद्दल</a><a href="#activities">उपक्रम</a><a href="#team">टीम</a><a href="#contact">संपर्क</a></div>
+<div class="so"><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.2 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></svg></a>
+<a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.5-3a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/></svg></a>
+<a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22 8a3 3 0 00-2-2c-2-.5-8-.5-8-.5s-6 0-8 .5A3 3 0 002 8c-.5 2-.5 4 0 6a3 3 0 002 2c2 .5 8 .5 8 .5s6 0 8-.5a3 3 0 002-2c.5-2 .5-4 0-6zM10 15V9l5 3z"/></svg></a>
+<a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.7 15L2 22l5.2-1.3A10 10 0 1012 2zm5 13.5c-.2.6-1.2 1.1-1.7 1.2-.5 0-1 .2-3.3-.7-2.800-1.100-4.500-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.5-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200 0 .4-.1.600l-.4.500c-.2.200-.3.300-.1.600.9 1.500 2 2.200 3.400 2.800.3.100.5.100.600-.1l.9-1c.2-.2.400-.2.600-.1l1.800.9c.2.100.4.200.4.400.1.200.1.800-.1 1.500z"/></svg></a></div>
+<small>© २०२६ साने गुरूजी कला व् सांस्कृतिक बहुउद्देशीय संस्था. सर्व हक्क राखीव.</small></footer>
+<script>
+var V=[].slice.call(document.querySelectorAll('.view')),A=[].slice.call(document.querySelectorAll('nav a')),N=document.getElementById('nav');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');A.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{threshold:.15});
+V.forEach(function(v){io.observe(v)});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){N.classList.remove('open')})});
+document.getElementById('mb').onclick=function(){N.classList.toggle('open')};
+document.getElementById('s').onclick=function(){var n=document.getElementById('n').value.trim();
+document.getElementById('ok').textContent=n?'धन्यवाद '+n+'! आपला संदेश प्राप्त झाला.':'कृपया आपले नाव लिहा.'};
+</script>
+</body>
+</html>
