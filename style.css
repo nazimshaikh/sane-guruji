@@ -9,7 +9,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:li
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pri2);z-index:30}
 .bar{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:8px 18px}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;line-height:1.2}
-.logo i{width:44px;height:44px;border-radius:50%;background:conic-gradient(var(--gold),var(--acc),var(--gold));display:grid;place-items:center;font:normal 22px 'Yatra One';color:var(--pri2);animation:spin 12s linear infinite}
+.logo i{width:75px;height:75px;border-radius:50%;background:conic-gradient(var(--gold),var(--acc),var(--gold));display:grid;place-items:center;font:normal 22px 'Yatra One';color:var(--pri2);animation:spin 12s linear infinite}
 .logo b{font-size:22px;display:block}.logo small{font-size:11.5px;color:#f5d58a}
 nav{display:flex;gap:4px}
 nav a{color:#fbe9cf;text-decoration:none;padding:6px 12px;border-radius:20px;font-weight:600;font-size:15.5px;transition:.3s}
