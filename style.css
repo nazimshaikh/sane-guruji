@@ -54,7 +54,17 @@ html{scroll-behavior:smooth}.view{display:block}#about,#mission,#team{background
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;background:var(--pri2);color:#fff;border-radius:20px;padding:26px;text-align:center;margin-top:36px}
 .stats b{font:400 36px 'Yatra One';color:#ffd88a;display:block}
 .pt li{margin:0 0 12px 22px}.pt li::marker{color:var(--acc)}
-.tm{text-align:center}.av{width:96px;height:96px;margin:0 auto 10px;border-radius:50%;background:conic-gradient(var(--acc),var(--gold),var(--pri),var(--acc));display:grid;place-items:center;font:34px 'Yatra One';color:#fff}
+.tm{text-align:center}.av {
+    width: 102px;
+    height: 125px;
+    margin: 0 auto 0;
+    /* border-radius: 50%; */
+    /* background: conic-gradient(var(--acc),var(--gold),var(--pri),var(--acc)); */
+    display: grid;
+    place-items: center;
+    font: 34px 'Yatra One';
+    color: #fff;
+}
 .tm p{color:var(--acc);font-weight:800}
 .ct{display:grid;grid-template-columns:1fr 1fr;gap:30px}
 input,textarea{width:100%;padding:12px 14px;margin:0 0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
