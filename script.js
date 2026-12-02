@@ -12,5 +12,5 @@ show(0);
 document.getElementById('s').onclick=function(){var n=document.getElementById('n').value.trim();
 document.getElementById('ok').textContent=n?'धन्यवाद '+n+'! आपला संदेश प्राप्त झाला.':'कृपया आपले नाव लिहा.'};
 
-<script>
+
 
