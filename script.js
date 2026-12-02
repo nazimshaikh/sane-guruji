@@ -11,3 +11,69 @@ var H=document.querySelector('.hero');H.addEventListener('touchstart',function(e
 show(0);
 document.getElementById('s').onclick=function(){var n=document.getElementById('n').value.trim();
 document.getElementById('ok').textContent=n?'धन्यवाद '+n+'! आपला संदेश प्राप्त झाला.':'कृपया आपले नाव लिहा.'};
+
+<script>
+// ACCORDION FUNCTIONALITY
+document.querySelectorAll('.panchj-accordion button')
+.forEach(button => {
+
+    button.addEventListener('click', function() {
+
+        const currentDetails = this.nextElementSibling;
+        const isOpen = this.getAttribute('aria-expanded') === 'true';
+
+        // Close all other accordions
+        document.querySelectorAll('.panchj-accordion button')
+        .forEach(otherButton => {
+
+            otherButton.setAttribute('aria-expanded', 'false');
+
+            otherButton.nextElementSibling.classList.remove('open');
+
+        });
+
+        // Toggle clicked accordion
+        if (!isOpen) {
+
+            this.setAttribute('aria-expanded', 'true');
+
+            currentDetails.classList.add('open');
+
+        }
+
+    });
+
+});
+
+
+// SCROLL REVEAL ANIMATION
+const cards = document.querySelectorAll('.panchj-card');
+
+if ('IntersectionObserver' in window) {
+
+    const observer = new IntersectionObserver((entries, obs) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add('visible');
+
+                obs.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    cards.forEach(card => observer.observe(card));
+
+} else {
+
+    cards.forEach(card => card.classList.add('visible'));
+
+}
+</script>
