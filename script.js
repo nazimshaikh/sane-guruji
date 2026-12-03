@@ -74,3 +74,37 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
  window.location.href='mailto:sanegurujisansta@example.com?subject='+subject+'&body='+body;
 });
 document.getElementById('year').textContent=new Date().getFullYear();
+
+
+
+
+document.querySelectorAll(".activity-row").forEach((row) => {
+
+  const button = row.querySelector(".activity-toggle");
+
+  button.addEventListener("click", () => {
+
+    const isOpen = row.classList.contains("active");
+
+    // Close all rows
+    document.querySelectorAll(".activity-row").forEach((item) => {
+      item.classList.remove("active");
+      item.querySelector(".activity-toggle")
+        .setAttribute("aria-expanded", "false");
+
+      item.querySelector(".activity-toggle span").textContent =
+        "अधिक माहिती";
+    });
+
+    // Open clicked row
+    if (!isOpen) {
+      row.classList.add("active");
+
+      button.setAttribute("aria-expanded", "true");
+      button.querySelector("span").textContent =
+        "कमी माहिती";
+    }
+
+  });
+
+});
