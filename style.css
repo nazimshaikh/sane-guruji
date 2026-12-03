@@ -71,6 +71,282 @@ button,input,textarea{font:inherit}
 .check-list li{display:flex;gap:10px;align-items:flex-start;font-weight:600;color:#40574a}
 .check-list i{color:var(--green2);margin-top:6px}
 /* Vision mission */
+
+
+
+/* HISTORY SECTION */
+.history-section {
+  padding: 90px 20px;
+  background: #f7faf6;
+}
+
+.history-container {
+  max-width: 1160px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.history-image {
+  position: relative;
+  height: 540px;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px #123b2925;
+}
+
+.history-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .7s;
+}
+
+.history-image:hover img {
+  transform: scale(1.07);
+}
+
+.history-image-label {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #123e30e8;
+  color: white;
+  border-radius: 15px;
+}
+
+.history-image-label i {
+  font-size: 30px;
+  color: #f3c875;
+}
+
+.history-image-label h3 {
+  font-size: 19px;
+}
+
+.history-image-label p {
+  color: #e3d6b5;
+  font-size: 13px;
+}
+
+.history-tag {
+  color: #b18a42;
+  font-weight: 800;
+}
+
+.history-content h2 {
+  font-size: 42px;
+  color: #142b3b;
+  margin: 10px 0;
+}
+
+.history-content h2 span {
+  color: #21845e;
+}
+
+.history-content h3 {
+  font-size: 23px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+  color: #145b43;
+}
+
+.history-content p {
+  color: #66766d;
+  line-height: 1.9;
+  margin-bottom: 14px;
+  text-align: justify;
+}
+
+.history-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.history-points div {
+  background: white;
+  padding: 18px 10px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid #e3eee5;
+  transition: .3s;
+}
+
+.history-points div:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px #145b4320;
+}
+
+.history-points i {
+  display: block;
+  font-size: 25px;
+  color: #21845e;
+  margin-bottom: 8px;
+}
+
+.history-points strong,
+.history-points small {
+  display: block;
+}
+
+.history-points strong {
+  color: #142b3b;
+}
+
+.history-points small {
+  font-size: 11px;
+  color: #66766d;
+}
+
+
+/* MOTIVATOR SECTION */
+.motivator-section {
+  padding: 90px 20px;
+  background: linear-gradient(135deg, #102b3b, #145b43);
+  color: white;
+}
+
+.motivator-container {
+  max-width: 1160px;
+  margin: auto;
+}
+
+.motivator-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.motivator-heading span {
+  color: #f3c875;
+  font-weight: 700;
+}
+
+.motivator-heading h2 {
+  font-size: 40px;
+  margin: 10px 0;
+}
+
+.motivator-heading strong {
+  color: #f3c875;
+}
+
+.motivator-heading p {
+  color: #d4e2d9;
+}
+
+.motivator-card {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  background: white;
+  color: #24352e;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px #0003;
+}
+
+.motivator-visual {
+  min-height: 470px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #f9f1d8, #c8dfce);
+  color: #145b43;
+  text-align: center;
+}
+
+.motivator-circle {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #145b43, #21845e);
+  color: #f3c875;
+  font-size: 75px;
+  border: 9px solid #ffffffb5;
+  box-shadow: 0 15px 40px #145b4340;
+  animation: motivatorFloat 4s ease-in-out infinite;
+}
+
+@keyframes motivatorFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.motivator-visual h3 {
+  font-size: 30px;
+  margin-top: 25px;
+}
+
+.motivator-visual p {
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.motivator-text {
+  padding: 45px;
+}
+
+.motivator-small-title {
+  color: #b18a42;
+  font-weight: 800;
+}
+
+.motivator-text h3 {
+  color: #145b43;
+  font-size: 25px;
+  line-height: 1.5;
+  margin: 12px 0 20px;
+}
+
+.motivator-text p {
+  color: #66766d;
+  line-height: 1.9;
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+.motivator-quote {
+  display: flex;
+  gap: 15px;
+  padding: 18px;
+  margin: 20px 0;
+  background: #f4f8f3;
+  border-left: 4px solid #d6a84f;
+  border-radius: 0 12px 12px 0;
+}
+
+.motivator-quote i {
+  color: #c49a4c;
+  font-size: 25px;
+}
+
+.motivator-quote p {
+  margin: 0;
+  font-weight: 700;
+  color: #145b43;
+}
+
+.motivator-text h4 {
+  color: #145b43;
+  font-size: 16px;
+}
+
+
+
+
+
+
 .vm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .vm-card{padding:34px;border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);border:1px solid #e8eee8;position:relative;overflow:hidden;transition:.35s}
 .vm-card:hover{transform:translateY(-8px)}
@@ -233,31 +509,13 @@ button,input,textarea{font:inherit}
 }
 
 /* Mobile Responsive */
-@media (max-width: 600px) {
-  .stats-marquee {
-    padding: 18px 0;
-  }
 
-  .stat-item {
-    min-width: 190px;
-    padding: 5px 20px;
-  }
-
-  .stat-item strong {
-    font-size: 1.9rem;
-  }
-
-  .stat-item span {
-    font-size: 0.88rem;
-  }
-
-  .stats-track {
-    animation-duration: 20s;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .stats-track {
+    animation: none;
+  }
+  .motivator-circle {
     animation: none;
   }
 }
@@ -282,6 +540,72 @@ button,input,textarea{font:inherit}
  .footer-grid{grid-template-columns:repeat(2,1fr)}
  .hero-arrow{display:none}
 }
+
+@media(max-width: 900px) {
+  .history-container,
+  .motivator-card {
+    grid-template-columns: 1fr;
+  }
+
+  .history-image {
+    height: 400px;
+  }
+
+  .motivator-visual {
+    min-height: 330px;
+  }
+}
+@media (max-width: 600px) {
+  .stats-marquee {
+    padding: 18px 0;
+  }
+
+  .stat-item {
+    min-width: 190px;
+    padding: 5px 20px;
+  }
+
+  .stat-item strong {
+    font-size: 1.9rem;
+  }
+
+  .stat-item span {
+    font-size: 0.88rem;
+  }
+
+  .stats-track {
+    animation-duration: 20s;
+  }
+
+   .history-section,
+  .motivator-section {
+    padding: 60px 15px;
+  }
+
+  .history-content h2,
+  .motivator-heading h2 {
+    font-size: 32px;
+  }
+
+  .history-points {
+    grid-template-columns: 1fr;
+  }
+
+  .history-image {
+    height: 330px;
+  }
+
+  .motivator-text {
+    padding: 25px 20px;
+  }
+
+  .motivator-circle {
+    width: 145px;
+    height: 145px;
+    font-size: 55px;
+  }
+}
+
 @media(max-width:620px){
  .container{width:min(100% - 30px,1160px)}
  .section{padding:66px 0}
