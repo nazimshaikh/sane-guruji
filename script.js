@@ -79,36 +79,67 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 
 // actiity script
-document.querySelectorAll(".activity-list").forEach(list => {
 
-  list.addEventListener("click", function(event) {
+document.addEventListener("DOMContentLoaded", function () {
 
-    const button = event.target.closest(".activity-toggle");
+  const activityLists = document.querySelectorAll(
+    ".sg-activity-list"
+  );
 
-    if (!button) return;
+  activityLists.forEach(function (list) {
 
-    const currentItem = button.closest(".activity-item");
-    const wasOpen = currentItem.classList.contains("active");
+    list.addEventListener("click", function (event) {
 
-    // Close all items
-    list.querySelectorAll(".activity-item").forEach(item => {
-      item.classList.remove("active");
+      const button = event.target.closest(
+        ".sg-activity-toggle"
+      );
 
-      const btn = item.querySelector(".activity-toggle");
-      btn.setAttribute("aria-expanded", "false");
-      btn.querySelector("span").textContent = "अधिक माहिती";
+      if (!button || !list.contains(button)) return;
+
+      const currentItem = button.closest(
+        ".sg-activity-item"
+      );
+
+      const wasOpen = currentItem.classList.contains(
+        "is-open"
+      );
+
+      // Close all items
+      list.querySelectorAll(
+        ".sg-activity-item"
+      ).forEach(function (item) {
+
+        item.classList.remove("is-open");
+
+        const toggle = item.querySelector(
+          ".sg-activity-toggle"
+        );
+
+        toggle.setAttribute("aria-expanded", "false");
+
+        toggle.querySelector("span").textContent =
+          "अधिक माहिती";
+
+      });
+
+      // Open selected item
+      if (!wasOpen) {
+
+        currentItem.classList.add("is-open");
+
+        button.setAttribute("aria-expanded", "true");
+
+        button.querySelector("span").textContent =
+          "कमी माहिती";
+
+      }
+
     });
-
-    // Open selected item
-    if (!wasOpen) {
-      currentItem.classList.add("active");
-      button.setAttribute("aria-expanded", "true");
-      button.querySelector("span").textContent = "कमी माहिती";
-    }
 
   });
 
 });
+
 
 
 
