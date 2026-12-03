@@ -70,7 +70,7 @@ button,input,textarea{font:inherit}
 .check-list{list-style:none;display:grid;gap:11px;margin:22px 0 28px}
 .check-list li{display:flex;gap:10px;align-items:flex-start;font-weight:600;color:#40574a}
 .check-list i{color:var(--green2);margin-top:6px}
-/* Vision mission */
+
 
 
 
@@ -341,11 +341,6 @@ button,input,textarea{font:inherit}
   color: #145b43;
   font-size: 16px;
 }
-
-
-
-
-
 
 .vm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .vm-card{padding:34px;border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);border:1px solid #e8eee8;position:relative;overflow:hidden;transition:.35s}
