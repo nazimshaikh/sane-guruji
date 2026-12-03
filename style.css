@@ -885,6 +885,7 @@ button,input,textarea{font:inherit}
   .stat-item span {
     font-size: 0.88rem;
    font-weight: normal;
+   margin-top:0;
   }
 
   .stats-track {
