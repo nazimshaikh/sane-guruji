@@ -78,33 +78,37 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 
 
-document.querySelectorAll(".activity-row").forEach((row) => {
+// actiity script
+document.querySelectorAll(".activity-list").forEach(list => {
 
-  const button = row.querySelector(".activity-toggle");
+  list.addEventListener("click", function(event) {
 
-  button.addEventListener("click", () => {
+    const button = event.target.closest(".activity-toggle");
 
-    const isOpen = row.classList.contains("active");
+    if (!button) return;
 
-    // Close all rows
-    document.querySelectorAll(".activity-row").forEach((item) => {
+    const currentItem = button.closest(".activity-item");
+    const wasOpen = currentItem.classList.contains("active");
+
+    // Close all items
+    list.querySelectorAll(".activity-item").forEach(item => {
       item.classList.remove("active");
-      item.querySelector(".activity-toggle")
-        .setAttribute("aria-expanded", "false");
 
-      item.querySelector(".activity-toggle span").textContent =
-        "अधिक माहिती";
+      const btn = item.querySelector(".activity-toggle");
+      btn.setAttribute("aria-expanded", "false");
+      btn.querySelector("span").textContent = "अधिक माहिती";
     });
 
-    // Open clicked row
-    if (!isOpen) {
-      row.classList.add("active");
-
+    // Open selected item
+    if (!wasOpen) {
+      currentItem.classList.add("active");
       button.setAttribute("aria-expanded", "true");
-      button.querySelector("span").textContent =
-        "कमी माहिती";
+      button.querySelector("span").textContent = "कमी माहिती";
     }
 
   });
 
 });
+
+
+
