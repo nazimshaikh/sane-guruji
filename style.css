@@ -176,7 +176,7 @@ button,input,textarea{font:inherit}
   width: 100%;
   overflow: hidden;
   background: linear-gradient(110deg, #123e30, #17694b, #123e30);
-  padding: 24px 0;
+  padding: 8px 0;
   border-top: 3px solid #d6a84f;
   border-bottom: 3px solid #d6a84f;
 }
