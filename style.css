@@ -870,7 +870,7 @@ button,input,textarea{font:inherit}
 
 @media (max-width: 600px) {
   .stats-marquee {
-    padding: 18px 0;
+    padding: 0;
   }
 
   .stat-item {
@@ -879,11 +879,12 @@ button,input,textarea{font:inherit}
   }
 
   .stat-item strong {
-    font-size: 1.9rem;
+    font-size: 1.8rem;
   }
 
   .stat-item span {
     font-size: 0.88rem;
+   font-weight: normal;
   }
 
   .stats-track {
