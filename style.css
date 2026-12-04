@@ -713,7 +713,7 @@ button,input,textarea{font:inherit}
 
 .sg-activity-info p {
   color: #77756d;
-  font-size: .97rem;
+  font-size: 1.2rem;
   line-height: 1.7;
   margin: 0;
 }
@@ -778,7 +778,7 @@ button,input,textarea{font:inherit}
 
 .sg-activity-details-inner p {
   color: #000;
-  font-size: .93rem;
+  font-size: 1rem;
   line-height: 1.9;
   margin: 12px 0 0;
 }
