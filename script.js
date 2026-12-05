@@ -71,11 +71,189 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
   '\nसंदेश: '+data.get('message')
  );
  // Update this email address to the organization's real email.
- window.location.href='mailto:sanegurujisansta@example.com?subject='+subject+'&body='+body;
+ window.location.href='mailto:sgksbmandal@gmail?subject='+subject+'&body='+body;
 });
 document.getElementById('year').textContent=new Date().getFullYear();
 
+// Galllery Script
+document.addEventListener("DOMContentLoaded", function () {
 
+  const tabs = document.querySelectorAll(".sg-album-tab");
+  const cards = document.querySelectorAll(".sg-album-card");
+
+  const lightbox = document.getElementById("sgAlbumLightbox");
+  const photoWrap = document.getElementById("sgAlbumPhotoWrap");
+  const mainImage = document.getElementById("sgAlbumMainImage");
+  const caption = document.getElementById("sgAlbumCaption");
+  const counter = document.getElementById("sgAlbumCounter");
+
+  const closeBtn = document.getElementById("sgAlbumClose");
+  const prevBtn = document.getElementById("sgAlbumPrev");
+  const nextBtn = document.getElementById("sgAlbumNext");
+
+  let visiblePhotos = [];
+  let currentIndex = 0;
+  let isAnimating = false;
+
+  // Get currently visible gallery photos
+  function getVisiblePhotos() {
+    return Array.from(cards).filter(function (card) {
+      return !card.classList.contains("is-hidden");
+    });
+  }
+
+  // Gallery filter tabs
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+
+      tabs.forEach(function (item) {
+        item.classList.remove("active");
+      });
+
+      tab.classList.add("active");
+
+      const filter = tab.dataset.filter;
+
+      cards.forEach(function (card) {
+        const category = card.dataset.category;
+
+        if (filter === "all" || category === filter) {
+          card.classList.remove("is-hidden");
+        } else {
+          card.classList.add("is-hidden");
+        }
+      });
+    });
+  });
+
+  // Display selected photo
+  function showPhoto(index) {
+
+    const card = visiblePhotos[index];
+
+    if (!card) return;
+
+    const img = card.querySelector("img");
+    const heading = card.querySelector("h3");
+
+    mainImage.src = img.src;
+    mainImage.alt = img.alt;
+    caption.textContent = heading.textContent;
+
+    counter.textContent =
+      String(index + 1).padStart(2, "0") +
+      " / " +
+      String(visiblePhotos.length).padStart(2, "0");
+
+    currentIndex = index;
+  }
+
+  // Open album
+  function openAlbum(card) {
+
+    visiblePhotos = getVisiblePhotos();
+
+    currentIndex = visiblePhotos.indexOf(card);
+
+    if (currentIndex < 0) return;
+
+    showPhoto(currentIndex);
+
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+  }
+
+  // Change photo with page-turn animation
+  function changePhoto(direction) {
+
+    if (isAnimating || visiblePhotos.length < 2) return;
+
+    isAnimating = true;
+
+    const animationClass =
+      direction === "next" ? "flip-next" : "flip-prev";
+
+    photoWrap.classList.add(animationClass);
+
+    // Change image near the middle of the page-turn
+    setTimeout(function () {
+
+      let nextIndex;
+
+      if (direction === "next") {
+        nextIndex = (currentIndex + 1) % visiblePhotos.length;
+      } else {
+        nextIndex =
+          (currentIndex - 1 + visiblePhotos.length) %
+          visiblePhotos.length;
+      }
+
+      showPhoto(nextIndex);
+
+    }, 260);
+
+    setTimeout(function () {
+      photoWrap.classList.remove(animationClass);
+      isAnimating = false;
+    }, 560);
+  }
+
+  // Open image on card click
+  cards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      openAlbum(card);
+    });
+  });
+
+  // Next and previous buttons
+  nextBtn.addEventListener("click", function () {
+    changePhoto("next");
+  });
+
+  prevBtn.addEventListener("click", function () {
+    changePhoto("prev");
+  });
+
+  // Close album
+  function closeAlbum() {
+
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+  }
+
+  closeBtn.addEventListener("click", closeAlbum);
+
+  // Close when clicking outside the photo viewer
+  lightbox.addEventListener("click", function (event) {
+
+    if (event.target === lightbox) {
+      closeAlbum();
+    }
+  });
+
+  // Keyboard navigation
+  document.addEventListener("keydown", function (event) {
+
+    if (!lightbox.classList.contains("is-open")) return;
+
+    if (event.key === "Escape") {
+      closeAlbum();
+    }
+
+    if (event.key === "ArrowRight") {
+      changePhoto("next");
+    }
+
+    if (event.key === "ArrowLeft") {
+      changePhoto("prev");
+    }
+  });
+
+});
 
 
 // actiity script
