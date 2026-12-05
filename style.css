@@ -28,7 +28,18 @@ button,input,textarea{font:inherit}
 .site-header{position:sticky;top:0;z-index:1000;background:#ffffffed;backdrop-filter:blur(14px);box-shadow:0 5px 24px #173b2b0d}
 .nav-wrap{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;gap:12px;min-width:250px}
-.brand-mark{width:52px;height:52px;border-radius:17px;background:linear-gradient(145deg,var(--green),#27835e);display:grid;place-items:center;color:#fff;font-size:1.45rem;box-shadow:0 8px 20px #145b4333;transform:rotate(-5deg)}
+.brand-mark {
+    width: 94px;
+    height: 112px;
+    border-radius: 17px;
+    /* background: linear-gradient(145deg,var(--green),#27835e); */
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 1.45rem;
+    box-shadow: 0 8px 20px #145b4333;
+    transform: rotate(-5deg);
+}
 .brand-name{font-size:1.15rem;line-height:1.35;font-weight:800;color:var(--green)}
 .brand-name small{display:block;font-size:.69rem;color:#8b7040;font-weight:700}
 .nav-links{display:flex;align-items:center;gap:21px;list-style:none}
