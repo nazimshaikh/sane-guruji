@@ -1399,7 +1399,7 @@ button,input,textarea{font:inherit}
  .container{width:min(100% - 30px,1160px)}
  .section{padding:66px 0}
  .topbar .container{justify-content:center;text-align:center}
- .brand{min-width:0}.brand-mark{width:44px;height:44px;border-radius:14px}
+ .brand{min-width:0}.brand-mark{width:90px;height:100px;border-radius:14px}
  .brand-name{font-size:1rem}.brand-name small{font-size:.61rem}
  .hero{height:690px;min-height:620px}
  .hero-slide:before{background:linear-gradient(90deg,rgba(9,35,27,.88),rgba(9,35,27,.55))}
