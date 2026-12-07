@@ -278,6 +278,7 @@ button,input,textarea{font:inherit}
 .motivator-circle {
   border-radius: 50%;
     display: grid;
+     margin-top:25px;
     place-items: center;
    color: #f3c875;
     font-size: 75px;
