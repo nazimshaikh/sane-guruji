@@ -276,17 +276,14 @@ button,input,textarea{font:inherit}
 }
 
 .motivator-circle {
-  width: 190px;
-  height: 190px;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #145b43, #21845e);
-  color: #f3c875;
-  font-size: 75px;
-  border: 9px solid #ffffffb5;
-  box-shadow: 0 15px 40px #145b4340;
-  animation: motivatorFloat 4s ease-in-out infinite;
+    display: grid;
+    place-items: center;
+   color: #f3c875;
+    font-size: 75px;
+    border: 4px solid #ffffffb5;
+    box-shadow: 0 44px 40px #145b4340;
+    animation: motivatorFloat 4s ease-in-out infinite;
 }
 
 @keyframes motivatorFloat {
