@@ -38,7 +38,7 @@ button,input,textarea{font:inherit}
     color: #fff;
     font-size: 1.45rem;
     box-shadow: 0 8px 20px #145b4333;
-    transform: rotate(-5deg);
+    
 }
 .brand-name{font-size:1.15rem;line-height:1.35;font-weight:800;color:var(--green)}
 .brand-name small{display:block;font-size:.69rem;color:#8b7040;font-weight:700}
@@ -119,7 +119,7 @@ button,input,textarea{font:inherit}
   transform: scale(1.07);
 }
 
-.history-image-label {
+/*.history-image-label {
   position: absolute;
   bottom: 20px;
   left: 20px;
@@ -145,8 +145,7 @@ button,input,textarea{font:inherit}
 .history-image-label p {
   color: #e3d6b5;
   font-size: 13px;
-}
-
+}*/
 .history-tag {
   color: #b18a42;
   font-weight: 800;
@@ -262,6 +261,7 @@ button,input,textarea{font:inherit}
   border-radius: 25px;
   overflow: hidden;
   box-shadow: 0 25px 60px #0003;
+  margin-top:20px;
 }
 
 .motivator-visual {
@@ -276,15 +276,9 @@ button,input,textarea{font:inherit}
 }
 
 .motivator-circle {
-  border-radius: 50%;
-    display: grid;
+  
      margin-top:25px;
-    place-items: center;
-   color: #f3c875;
-    font-size: 75px;
-    border: 4px solid #b18a42;
-    box-shadow: 0 44px 40px #b18a42;
-    animation: motivatorFloat 4s ease-in-out infinite;
+   
 }
 
 @keyframes motivatorFloat {
@@ -459,6 +453,13 @@ button,input,textarea{font:inherit}
   padding: 8px 0;
   border-top: 3px solid #d6a84f;
   border-bottom: 3px solid #d6a84f;
+}
+section.stats-marquee.mastHead {
+    background: #142b3b;
+}
+.stats-group.mastHead span {
+   
+    font-weight: normal;
 }
 
 .stats-track {
