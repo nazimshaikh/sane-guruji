@@ -36,8 +36,8 @@ button,input,textarea{font:inherit}
     place-items: center;
    
 }
-.brand-name{font-size:1.15rem;line-height:1.35;font-weight:800;color:var(--green)}
-.brand-name small{display:block;font-size:.69rem;color:#8b7040;font-weight:700}
+.brand-name{font-size:2.5rem;line-height:1.35;font-weight:800;color:var(--green)}
+.brand-name small{display:block;font-size:1rem;color:#8b7040;font-weight:700}
 .nav-links{display:flex;align-items:center;gap:21px;list-style:none}
 .nav-links a{font-size:.88rem;font-weight:700;color:#31443a;position:relative;white-space:nowrap}
 .nav-links a:after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:2px;background:var(--gold);transition:.3s}
@@ -1462,7 +1462,7 @@ section.stats-marquee.mastHead {
  .section{padding:66px 0}
  .topbar .container{justify-content:center;text-align:center}
  .brand{min-width:0}.brand-mark{width:120px;height:120px}
- .brand-name{font-size:1rem}.brand-name small{font-size:.61rem}
+ .brand-name{font-size:2rem}
  .hero{height:690px;min-height:620px}
  .hero-slide:before{background:linear-gradient(90deg,rgba(9,35,27,.88),rgba(9,35,27,.55))}
  .hero-content{left:20px;width:calc(100% - 40px)}
