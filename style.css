@@ -1164,6 +1164,62 @@ section.stats-marquee.mastHead {
   font-size: 12px;
 }
 
+
+/* FLOATING WHATSAPP BUTTON */
+
+.sg-whatsapp-float {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 19px;
+  border-radius: 50px;
+
+  background: #20bd5a;
+  color: #fff;
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  box-shadow: 0 6px 22px rgba(0,0,0,.2);
+  transition: all .3s ease;
+
+  animation: sgWhatsAppPulse 2s infinite;
+}
+
+.sg-whatsapp-float svg {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+}
+
+.sg-whatsapp-float:hover {
+  background: #128c45;
+  color: #fff;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+
+@keyframes sgWhatsAppPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(32,189,90,.35),
+                0 6px 22px rgba(0,0,0,.2);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(32,189,90,0),
+                0 6px 22px rgba(0,0,0,.2);
+  }
+}
+
+
+
+
 /* Mobile Responsive */
 
 /* ACCESSIBILITY */
@@ -1361,6 +1417,21 @@ section.stats-marquee.mastHead {
   .sg-activity-details-inner p {
     font-size: 11px;
     line-height: 1.8;
+  }
+
+  .sg-whatsapp-float {
+    right: 15px;
+    bottom: 15px;
+    padding: 12px;
+  }
+
+  .sg-whatsapp-float span {
+    display: none;
+  }
+
+  .sg-whatsapp-float svg {
+    width: 30px;
+    height: 30px;
   }
 }
 @media(max-width: 768px) {
