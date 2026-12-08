@@ -76,10 +76,176 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
 document.getElementById('year').textContent=new Date().getFullYear();
 
 // Galllery Script
+
 document.addEventListener("DOMContentLoaded", function () {
 
-  const tabs = document.querySelectorAll(".sg-album-tab");
-  const cards = document.querySelectorAll(".sg-album-card");
+  /* =====================================
+     COMMON SLIDER FUNCTION
+  ===================================== */
+
+  function createSlider(track, prevButton, nextButton, getItems) {
+
+    let currentIndex = 0;
+
+    function getVisibleItems() {
+      return getItems();
+    }
+
+    function getCardsPerView() {
+      if (window.innerWidth <= 600) return 1;
+      if (window.innerWidth <= 900) return 2;
+      return 3;
+    }
+
+    function updateSlider() {
+
+      const items = getVisibleItems();
+      const perView = getCardsPerView();
+
+      const maxIndex = Math.max(0, items.length - perView);
+
+      currentIndex = Math.min(currentIndex, maxIndex);
+
+      if (items.length === 0) {
+        track.style.transform = "translateX(0)";
+        prevButton.disabled = true;
+        nextButton.disabled = true;
+        return;
+      }
+
+      const firstItem = items[0];
+      const gap = parseFloat(getComputedStyle(track).gap) || 0;
+      const step = firstItem.getBoundingClientRect().width + gap;
+
+      track.style.transform =
+        "translateX(-" + (currentIndex * step) + "px)";
+
+      prevButton.disabled = currentIndex <= 0;
+      nextButton.disabled = currentIndex >= maxIndex;
+    }
+
+    nextButton.addEventListener("click", function () {
+      const items = getVisibleItems();
+      const maxIndex = Math.max(0, items.length - getCardsPerView());
+
+      if (currentIndex < maxIndex) {
+        currentIndex++;
+        updateSlider();
+      }
+    });
+
+    prevButton.addEventListener("click", function () {
+
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateSlider();
+      }
+    });
+
+    function reset() {
+      currentIndex = 0;
+      updateSlider();
+    }
+
+    window.addEventListener("resize", updateSlider);
+
+    updateSlider();
+
+    return {
+      update: updateSlider,
+      reset: reset
+    };
+  }
+
+
+  /* =====================================
+     GALLERY SLIDER
+  ===================================== */
+
+  const galleryTrack = document.querySelector(".sg-gallery-track");
+  const galleryPrev = document.querySelector(".sg-gallery-prev");
+  const galleryNext = document.querySelector(".sg-gallery-next");
+
+  const galleryCards = Array.from(
+    document.querySelectorAll(".sg-album-card")
+  );
+
+  const galleryTabs = document.querySelectorAll(".sg-album-tab");
+
+  function getVisibleGalleryCards() {
+    return galleryCards.filter(function (card) {
+      return !card.classList.contains("is-hidden");
+    });
+  }
+
+  const gallerySlider = createSlider(
+    galleryTrack,
+    galleryPrev,
+    galleryNext,
+    getVisibleGalleryCards
+  );
+
+
+  /* =====================================
+     GALLERY CATEGORY FILTER
+  ===================================== */
+
+  galleryTabs.forEach(function (tab) {
+
+    tab.addEventListener("click", function () {
+
+      galleryTabs.forEach(function (item) {
+        item.classList.remove("active");
+      });
+
+      tab.classList.add("active");
+
+      const filter = tab.dataset.filter;
+
+      galleryCards.forEach(function (card) {
+
+        const category = card.dataset.category;
+
+        if (filter === "all" || category === filter) {
+          card.classList.remove("is-hidden");
+        } else {
+          card.classList.add("is-hidden");
+        }
+
+      });
+
+      gallerySlider.reset();
+
+    });
+
+  });
+
+
+  /* =====================================
+     TEAM SLIDER
+  ===================================== */
+
+  const teamTrack = document.querySelector(".sg-team-track");
+  const teamPrev = document.querySelector(".sg-team-prev");
+  const teamNext = document.querySelector(".sg-team-next");
+
+  const teamCards = Array.from(
+    document.querySelectorAll(".sg-team-track .team-card")
+  );
+
+  createSlider(
+    teamTrack,
+    teamPrev,
+    teamNext,
+    function () {
+      return teamCards;
+    }
+  );
+
+
+  /* =====================================
+     PHOTO ALBUM LIGHTBOX
+  ===================================== */
 
   const lightbox = document.getElementById("sgAlbumLightbox");
   const photoWrap = document.getElementById("sgAlbumPhotoWrap");
@@ -95,38 +261,10 @@ document.addEventListener("DOMContentLoaded", function () {
   let currentIndex = 0;
   let isAnimating = false;
 
-  // Get currently visible gallery photos
-  function getVisiblePhotos() {
-    return Array.from(cards).filter(function (card) {
-      return !card.classList.contains("is-hidden");
-    });
+  function getCurrentGalleryPhotos() {
+    return getVisibleGalleryCards();
   }
 
-  // Gallery filter tabs
-  tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-
-      tabs.forEach(function (item) {
-        item.classList.remove("active");
-      });
-
-      tab.classList.add("active");
-
-      const filter = tab.dataset.filter;
-
-      cards.forEach(function (card) {
-        const category = card.dataset.category;
-
-        if (filter === "all" || category === filter) {
-          card.classList.remove("is-hidden");
-        } else {
-          card.classList.add("is-hidden");
-        }
-      });
-    });
-  });
-
-  // Display selected photo
   function showPhoto(index) {
 
     const card = visiblePhotos[index];
@@ -148,10 +286,9 @@ document.addEventListener("DOMContentLoaded", function () {
     currentIndex = index;
   }
 
-  // Open album
   function openAlbum(card) {
 
-    visiblePhotos = getVisiblePhotos();
+    visiblePhotos = getCurrentGalleryPhotos();
 
     currentIndex = visiblePhotos.indexOf(card);
 
@@ -165,7 +302,6 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.style.overflow = "hidden";
   }
 
-  // Change photo with page-turn animation
   function changePhoto(direction) {
 
     if (isAnimating || visiblePhotos.length < 2) return;
@@ -177,7 +313,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     photoWrap.classList.add(animationClass);
 
-    // Change image near the middle of the page-turn
     setTimeout(function () {
 
       let nextIndex;
@@ -195,19 +330,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 260);
 
     setTimeout(function () {
+
       photoWrap.classList.remove(animationClass);
       isAnimating = false;
+
     }, 560);
   }
 
-  // Open image on card click
-  cards.forEach(function (card) {
+  galleryCards.forEach(function (card) {
+
     card.addEventListener("click", function () {
       openAlbum(card);
     });
+
   });
 
-  // Next and previous buttons
   nextBtn.addEventListener("click", function () {
     changePhoto("next");
   });
@@ -216,7 +353,6 @@ document.addEventListener("DOMContentLoaded", function () {
     changePhoto("prev");
   });
 
-  // Close album
   function closeAlbum() {
 
     lightbox.classList.remove("is-open");
@@ -227,33 +363,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
   closeBtn.addEventListener("click", closeAlbum);
 
-  // Close when clicking outside the photo viewer
   lightbox.addEventListener("click", function (event) {
 
     if (event.target === lightbox) {
       closeAlbum();
     }
+
   });
 
-  // Keyboard navigation
   document.addEventListener("keydown", function (event) {
 
     if (!lightbox.classList.contains("is-open")) return;
 
-    if (event.key === "Escape") {
-      closeAlbum();
-    }
+    if (event.key === "Escape") closeAlbum();
 
-    if (event.key === "ArrowRight") {
-      changePhoto("next");
-    }
+    if (event.key === "ArrowRight") changePhoto("next");
 
-    if (event.key === "ArrowLeft") {
-      changePhoto("prev");
-    }
+    if (event.key === "ArrowLeft") changePhoto("prev");
+
   });
 
 });
+
 
 
 // actiity script
