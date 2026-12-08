@@ -36,10 +36,10 @@ button,input,textarea{font:inherit}
     place-items: center;
    
 }
-.brand-name{font-size:2.5rem;line-height:1.35;font-weight:800;color:var(--green)}
+.brand-name{font-size:2.2rem;line-height:1.35;font-weight:800;color:var(--green)}
 .brand-name small{display:block;font-size:1rem;color:#8b7040;font-weight:700}
 .nav-links{display:flex;align-items:center;gap:21px;list-style:none}
-.nav-links a{font-size:.88rem;font-weight:700;color:#31443a;position:relative;white-space:nowrap}
+.nav-links a{font-size:1rem;font-weight:700;color:#31443a;position:relative;white-space:nowrap}
 .nav-links a:after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:2px;background:var(--gold);transition:.3s}
 .nav-links a:hover:after{width:100%}
 .nav-join{padding:10px 17px;font-size:.85rem}
