@@ -1513,3 +1513,199 @@ section.stats-marquee.mastHead {
   }
 }
 
+
+
+
+/* =========================================
+   COMMON GALLERY + TEAM SLIDER
+========================================= */
+
+.sg-slider-shell {
+  position: relative;
+  width: 100%;
+  padding: 0 48px;
+}
+
+.sg-slider-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.sg-slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #174a31;
+  color: #fff;
+  font-size: 17px;
+
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,.16);
+  transition: all .3s ease;
+}
+
+.sg-slider-arrow:hover {
+  background: #c18b2e;
+  transform: translateY(-50%) scale(1.12);
+}
+
+.sg-slider-arrow:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+  transform: translateY(-50%);
+}
+
+.sg-gallery-prev,
+.sg-team-prev {
+  left: 0;
+}
+
+.sg-gallery-next,
+.sg-team-next {
+  right: 0;
+}
+
+/* =========================================
+   GALLERY SLIDER
+========================================= */
+
+.sg-gallery-track {
+  display: flex !important;
+  gap: 22px;
+  transition: transform .65s cubic-bezier(.22,.61,.36,1);
+  will-change: transform;
+}
+
+.sg-gallery-track .sg-album-card {
+  flex: 0 0 calc((100% - 44px) / 3);
+  width: calc((100% - 44px) / 3);
+  min-width: 0;
+  margin: 0;
+}
+
+.sg-gallery-track .sg-album-card.is-hidden {
+  display: none !important;
+}
+
+/* =========================================
+   TEAM SLIDER
+========================================= */
+
+.sg-team-track {
+  display: flex !important;
+  gap: 22px;
+  transition: transform .65s cubic-bezier(.22,.61,.36,1);
+  will-change: transform;
+}
+
+.sg-team-track .team-card {
+  flex: 0 0 calc((100% - 44px) / 3);
+  width: calc((100% - 44px) / 3);
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Prevent old grid sizing from interfering */
+.sg-team-track .team-card,
+.sg-gallery-track .sg-album-card {
+  max-width: none;
+}
+
+/* Team photo hover */
+.sg-team-track .team-card {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.sg-team-track .team-card:hover {
+  transform: translateY(-8px);
+}
+
+.sg-team-track .team-photo {
+  overflow: hidden;
+}
+
+.sg-team-track .team-photo img {
+  width: 100%;
+  display: block;
+  transition: transform .6s ease;
+}
+
+.sg-team-track .team-card:hover .team-photo img {
+  transform: scale(1.07);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .sg-gallery-track .sg-album-card,
+  .sg-team-track .team-card {
+    flex-basis: calc((100% - 22px) / 2);
+    width: calc((100% - 22px) / 2);
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .sg-slider-shell {
+    padding: 0 35px;
+  }
+
+  .sg-gallery-track,
+  .sg-team-track {
+    gap: 14px;
+  }
+
+  .sg-gallery-track .sg-album-card,
+  .sg-team-track .team-card {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .sg-slider-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .sg-gallery-prev,
+  .sg-team-prev {
+    left: 0;
+  }
+
+  .sg-gallery-next,
+  .sg-team-next {
+    right: 0;
+  }
+
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .sg-gallery-track,
+  .sg-team-track,
+  .sg-slider-arrow {
+    transition: none !important;
+  }
+}
+
