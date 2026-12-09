@@ -1578,6 +1578,10 @@ section.stats-marquee.mastHead {
   .sg-activity-info p {
     font-size: 14px;
   }
+  iframe.myMap {
+    width: 290px;
+    height: auto;
+}
 }
 
 
